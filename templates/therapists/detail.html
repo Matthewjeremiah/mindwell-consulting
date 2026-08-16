@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ therapist.user.get_full_name }} — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            {% if therapist.photo %}<img src="{{ therapist.photo.url }}" class="img-fluid rounded shadow-sm">{% else %}<div class="therapist-photo d-flex align-items-center justify-content-center rounded" style="height:280px;"><i class="bi bi-person display-1 text-secondary"></i></div>{% endif %}
+        </div>
+        <div class="col-md-8">
+            <h1>{{ therapist.user.get_full_name }}</h1>
+            <p class="text-muted">{{ therapist.title }} &middot; {{ therapist.years_experience }} years experience</p>
+            <p>
+                {% for sp in therapist.specialties.all %}<span class="badge bg-light text-teal border me-1">{{ sp.name }}</span>{% endfor %}
+            </p>
+            <p>{{ therapist.bio }}</p>
+            <p class="fw-semibold fs-5">${{ therapist.session_rate }} per session</p>
+            {% if therapist.is_accepting_clients %}
+                <a href="{% url 'appointments:book_therapist' therapist.id %}" class="btn btn-teal btn-lg"><i class="bi bi-calendar-plus"></i> Book a Session</a>
+            {% else %}
+                <p class="text-danger">Not currently accepting new clients.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if reviews %}
+    <div class="mt-5">
+        <h4>Client Feedback</h4>
+        {% for r in reviews %}
+        <div class="card p-3 mb-2">
+            <div>{% for i in "12345" %}<i class="bi {% if forloop.counter <= r.rating %}bi-star-fill{% else %}bi-star{% endif %} text-warning"></i>{% endfor %}</div>
+            <p class="mb-0 small">{{ r.comment }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

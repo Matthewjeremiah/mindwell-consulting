@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:500px;">
+    <h1 class="mb-4">Create Your Account</h1>
+    <form method="post" class="card p-4">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-teal">Sign Up</button>
+    </form>
+    <p class="mt-3 text-center">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+</div>
+{% endblock %}

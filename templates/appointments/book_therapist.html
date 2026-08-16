@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Book {{ therapist.user.get_full_name }} — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:700px;">
+    <h1 class="mb-1">Book with {{ therapist.user.get_full_name }}</h1>
+    <p class="text-muted mb-4">Choose an available time slot below.</p>
+
+    {% regroup slots by date as slots_by_date %}
+    {% for day in slots_by_date %}
+    <div class="mb-4">
+        <h6 class="text-teal">{{ day.grouper|date:"l, F j, Y" }}</h6>
+        <div class="d-flex flex-wrap gap-2">
+            {% for slot in day.list %}
+            <a href="{% url 'appointments:confirm_booking' therapist.id slot.id %}" class="btn btn-outline-teal btn-sm slot-btn">
+                {{ slot.start_time|time:"g:i A" }} – {{ slot.end_time|time:"g:i A" }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">This therapist has no open slots right now. Please check back soon or contact us for help finding availability.</p>
+    {% endfor %}
+</div>
+{% endblock %}

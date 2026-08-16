@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:500px;">
+    <h1 class="mb-4">My Profile</h1>
+    <form method="post" class="card p-4">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-teal">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

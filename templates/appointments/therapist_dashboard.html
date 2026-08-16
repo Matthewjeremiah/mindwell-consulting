@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Therapist Dashboard — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Welcome, {{ profile.user.get_full_name }}</h1>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-8">
+            <h4>Upcoming Appointments</h4>
+            <div class="table-responsive">
+                <table class="table bg-white align-middle">
+                    <thead><tr><th>Client</th><th>Date</th><th>Time</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    {% for a in appointments %}
+                        <tr>
+                            <td>{{ a.client.get_full_name }}</td>
+                            <td>{{ a.slot.date|date:"M j, Y" }}</td>
+                            <td>{{ a.slot.start_time|time:"g:i A" }}</td>
+                            <td><span class="badge bg-secondary">{{ a.get_status_display }}</span></td>
+                            <td class="d-flex gap-1">
+                                {% if a.status == 'PENDING' %}
+                                <form method="post" action="{% url 'appointments:therapist_confirm' a.id %}"><button class="btn btn-sm btn-teal">{% csrf_token %}Confirm</button></form>
+                                {% endif %}
+                                {% if a.status == 'CONFIRMED' %}
+                                <form method="post" action="{% url 'appointments:therapist_complete' a.id %}"><button class="btn btn-sm btn-outline-teal">{% csrf_token %}Mark Done</button></form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5" class="text-center text-muted py-4">No appointments yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <h4>My Availability</h4>
+            <a href="{% url 'appointments:add_availability' %}" class="btn btn-teal btn-sm mb-3"><i class="bi bi-plus-lg"></i> Add Slot</a>
+            <ul class="list-group">
+                {% for slot in upcoming_slots %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ slot.date|date:"M j" }}, {{ slot.start_time|time:"g:i A" }}{% if slot.is_booked %} <span class="badge bg-teal">Booked</span>{% endif %}</span>
+                    {% if not slot.is_booked %}
+                    <form method="post" action="{% url 'appointments:delete_availability' slot.id %}">{% csrf_token %}<button class="btn btn-sm btn-link text-danger p-0">Remove</button></form>
+                    {% endif %}
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No slots added yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

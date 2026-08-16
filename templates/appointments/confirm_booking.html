@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Booking — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:600px;">
+    <h1 class="mb-3">Confirm Your Session</h1>
+    <div class="card p-4 mb-4">
+        <p class="mb-1"><strong>Therapist:</strong> {{ therapist.user.get_full_name }}</p>
+        <p class="mb-1"><strong>Date:</strong> {{ slot.date|date:"l, F j, Y" }}</p>
+        <p class="mb-0"><strong>Time:</strong> {{ slot.start_time|time:"g:i A" }} – {{ slot.end_time|time:"g:i A" }}</p>
+    </div>
+    <form method="post" class="card p-4">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-teal">Confirm Booking</button>
+    </form>
+</div>
+{% endblock %}

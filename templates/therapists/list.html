@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Our Therapists — MindWell Consulting{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Find Your Therapist</h1>
+    <div class="mb-4">
+        <a href="{% url 'therapists:list' %}" class="btn btn-sm {% if not selected_specialty %}btn-teal{% else %}btn-outline-teal{% endif %}">All</a>
+        {% for s in specialties %}
+        <a href="?specialty={{ s.id }}" class="btn btn-sm {% if selected_specialty == s.id %}btn-teal{% else %}btn-outline-teal{% endif %}">{{ s.name }}</a>
+        {% endfor %}
+    </div>
+    <div class="row g-4">
+        {% for t in therapists %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                {% if t.photo %}<img src="{{ t.photo.url }}" class="therapist-photo">{% else %}<div class="therapist-photo d-flex align-items-center justify-content-center"><i class="bi bi-person display-4 text-secondary"></i></div>{% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ t.user.get_full_name }}</h5>
+                    <p class="text-muted small mb-1">{{ t.title }}</p>
+                    <p class="small">
+                        {% for sp in t.specialties.all %}<span class="badge bg-light text-teal border">{{ sp.name }}</span> {% endfor %}
+                    </p>
+                    <p class="fw-semibold">${{ t.session_rate }} / session</p>
+                    <a href="{% url 'therapists:detail' t.pk %}" class="btn btn-teal btn-sm w-100">View Profile & Book</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted text-center">No therapists match this filter right now.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

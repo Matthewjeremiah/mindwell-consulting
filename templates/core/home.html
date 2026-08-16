@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}MindWell Consulting — Therapy that fits your life{% endblock %}
+{% block content %}
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Therapy that fits your life</h1>
+        <p class="lead col-lg-8 mx-auto">MindWell Consulting connects you with licensed therapists for individual, couples, and family sessions — online or in person. Book in minutes.</p>
+        <a href="{% url 'therapists:list' %}" class="btn btn-light btn-lg fw-semibold mt-2">Find Your Therapist</a>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="text-center mb-4">How It Works</h2>
+    <div class="row g-4 text-center">
+        <div class="col-md-4"><i class="bi bi-search display-6 text-teal"></i><h5 class="mt-3">1. Browse Therapists</h5><p class="text-muted">Filter by specialty and read profiles to find the right fit.</p></div>
+        <div class="col-md-4"><i class="bi bi-calendar-check display-6 text-teal"></i><h5 class="mt-3">2. Book a Slot</h5><p class="text-muted">Pick an available time straight from their live schedule.</p></div>
+        <div class="col-md-4"><i class="bi bi-camera-video display-6 text-teal"></i><h5 class="mt-3">3. Attend Your Session</h5><p class="text-muted">Meet online, by phone, or in person — whatever suits you.</p></div>
+    </div>
+</section>
+
+{% if services %}
+<section class="py-5" style="background:#fff;">
+    <div class="container">
+        <h2 class="text-center mb-4">Our Services</h2>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-3">
+                <div class="card h-100 p-3 text-center">
+                    <i class="bi {{ service.icon|default:'bi-heart' }} display-6 text-teal mb-2"></i>
+                    <h6>{{ service.name }}</h6>
+                    <p class="text-muted small">{{ service.short_description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if featured_therapists %}
+<section class="container py-5">
+    <h2 class="text-center mb-4">Meet Some of Our Therapists</h2>
+    <div class="row g-4">
+        {% for t in featured_therapists %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                {% if t.photo %}<img src="{{ t.photo.url }}" class="therapist-photo">{% else %}<div class="therapist-photo d-flex align-items-center justify-content-center"><i class="bi bi-person display-4 text-secondary"></i></div>{% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ t.user.get_full_name }}</h5>
+                    <p class="text-muted small">{{ t.title }}</p>
+                    <a href="{% url 'therapists:detail' t.pk %}" class="btn btn-outline-teal btn-sm">View Profile</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
